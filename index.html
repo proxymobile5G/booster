@@ -1,0 +1,127 @@
+import { useState } from "react";
+
+export default function App() {
+  const [user, setUser] = useState(null);
+
+  const loginWithGoogle = () => {
+    // dummy login simulation
+    setUser({ email: "user@gmail.com" });
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Navbar */}
+      <nav className="flex justify-between p-4 border-b border-gray-800">
+        <h1 className="text-xl font-bold">5G Mobile Proxy</h1>
+        {!user ? (
+          <button
+            onClick={loginWithGoogle}
+            className="bg-blue-500 px-4 py-2 rounded-xl"
+          >
+            Login with Gmail
+          </button>
+        ) : (
+          <span>{user.email}</span>
+        )}
+      </nav>
+
+      {/* Hero */}
+      <section className="p-10 text-center">
+        <h2 className="text-4xl font-bold mb-4">
+          Premium 5G Mobile Proxy
+        </h2>
+        <p className="text-gray-400 max-w-xl mx-auto">
+          Fresh IP, Unlimited Rotation, Unlimited Speed. Each thread uses a new
+          profile with automatic IP change.
+        </p>
+      </section>
+
+      {/* Features */}
+      <section className="grid md:grid-cols-3 gap-6 p-10">
+        <div className="bg-gray-900 p-6 rounded-2xl">
+          <h3 className="font-bold">Auto IP Rotation</h3>
+          <p className="text-gray-400">
+            Rotate IP by time or by request link.
+          </p>
+        </div>
+        <div className="bg-gray-900 p-6 rounded-2xl">
+          <h3 className="font-bold">Unlimited Speed</h3>
+          <p className="text-gray-400">
+            No bandwidth limits. Full speed access.
+          </p>
+        </div>
+        <div className="bg-gray-900 p-6 rounded-2xl">
+          <h3 className="font-bold">Multiple Locations</h3>
+          <p className="text-gray-400">
+            USA, Canada, Europe and more.
+          </p>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="p-10 text-center">
+        <h2 className="text-3xl font-bold mb-4">Pricing</h2>
+        <div className="bg-gray-900 p-6 rounded-2xl inline-block">
+          <h3 className="text-xl">$200 / month</h3>
+          <p className="text-gray-400">
+            Approx 3,000,000 IDR
+          </p>
+        </div>
+      </section>
+
+      {/* Payment */}
+      <section className="p-10">
+        <h2 className="text-2xl font-bold mb-4 text-center">
+          Payment (Crypto Only)
+        </h2>
+        <div className="bg-gray-900 p-6 rounded-2xl max-w-xl mx-auto">
+          <p className="mb-2">Bitcoin:</p>
+          <p className="text-green-400 break-all">
+            bc1qp4zyep5rr3wf9nsver30qe8g9lrgf2ywwl0l38wxelzexvt4kdestr4lwl
+          </p>
+
+          <p className="mt-4 mb-2">Dogecoin:</p>
+          <p className="text-green-400 break-all">
+            DENmzyGfjPWbMz6uYEK3sTbYfndRw9XB3u
+          </p>
+
+          <p className="mt-4 mb-2">Litecoin:</p>
+          <p className="text-green-400 break-all">
+            MG4cyJMvVu8k9xV5kgE8k9q6gjLbTd9Pfm
+          </p>
+
+          <p className="mt-6 text-gray-400">
+            Send equivalent of $200 in crypto and contact admin to activate
+            your account.
+          </p>
+        </div>
+      </section>
+
+      {/* Dashboard */}
+      {user && (
+        <section className="p-10">
+          <h2 className="text-2xl font-bold mb-4">Dashboard</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              "USA",
+              "Canada",
+              "Germany",
+              "France",
+              "Netherlands",
+            ].map((country) => (
+              <div
+                key={country}
+                className="bg-gray-900 p-6 rounded-2xl"
+              >
+                <h3 className="font-bold">{country} Proxy</h3>
+                <button className="mt-4 bg-green-500 px-4 py-2 rounded-xl">
+                  Generate Proxy
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
